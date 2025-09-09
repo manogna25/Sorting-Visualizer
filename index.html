@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Visualizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+      background: #f5f5f5;
+    }
+    h1 { color: #333; }
+    #array-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px;
+      flex-wrap: wrap;
+    }
+    .box {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border: 2px solid steelblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .highlight { background: orange; color: white; }
+    .swap { background: crimson; color: white; }
+    .sorted { background: green; color: white; }
+    button {
+      margin: 8px;
+      padding: 10px 20px;
+      border: none;
+      background: steelblue;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: darkblue; }
+    #step-counter { margin-top: 15px; font-size: 18px; font-weight: bold; }
+    
+  </style>
+</head>
+<body>
+  <h1>Sorting Visualizer (Numbers)</h1>
+  <div id="array-container"></div>
+
+  <div>
+    <button onclick="generateArray()">Generate New Array</button>
+    <button onclick="setAlgorithm('bubble')">Bubble Sort</button>
+    <button onclick="setAlgorithm('selection')">Selection Sort</button>
+    <button onclick="setAlgorithm('insertion')">Insertion Sort</button>
+    <button onclick="setAlgorithm('merge')">Merge Sort</button>       
+    <button onclick="setAlgorithm('quick')">Quick Sort</button>
+  </div>
+  <div>
+    <button onclick="startSorting()">▶ Start Sorting</button>
+    <button onclick="stopSorting()">⏹ Stop Sorting</button>
+  </div>
+
+  <label>Speed: </label>
+    <input type="range" min="100" max="1500" value="800" id="speed-slider">
+
+    <h2 id="algo-title">No algorithm running</h2>
+
+    <h2>Algorithm Trace</h2>
+    <div id="trace-panel" style="margin-top:20px;"></div>
+    
+  <div id="steps-panel" style="margin-top:20px; text-align:left; max-width:600px; margin:auto; font-family:monospace; background:#f0f0f0; padding:15px; border-radius:8px; min-height:80px;">
+    <strong>Steps:</strong><br>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
